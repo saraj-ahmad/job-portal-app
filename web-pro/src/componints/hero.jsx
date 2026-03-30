@@ -1,0 +1,53 @@
+import React from "react";
+import { useContext ,useRef} from "react";
+import { AppContext } from "../context/appcontext";
+
+
+
+const Hero = () => {
+    const {setSearchFilter, setIsSearched} = useContext(AppContext)
+
+    const titleRef = useRef(null)
+    const locationRef = useRef(null)
+
+    const onSearch= ()=>{
+        setSearchFilter({
+            title:titleRef.current.value,
+            location:locationRef.current.value})
+            setIsSearched(true)
+           
+    }
+    return (
+        <div className="container 2xl:px-20 mx-auto my-10">
+            <div className="bg-gradient-to-r from-purple-800 to-purple-950 text-white py-16 text-center mx-2 rounded-xl">
+                <h2 className="text-2xl md:text-3xl lg:text-4xl fount-medium mb-4">alots of jobs to apply</h2>
+                <p className="mb-8 max-w-xl mx-auto text-sm font-light px-5">here are alots of job thats you have interies your carear</p>
+                <div className="flex items-center justify-between bg-white rounded text-gray-600 max-w-xl pl-4 sm:mx-auto">
+                    <div className="flex items-center">
+                        <input type="text" placeholder="search for jobs"
+                            className="max-sm:text-xs p-2 rounded outline-none w-full"
+                            ref={titleRef} />
+                    </div>
+                    <div className="flex items-center">
+
+                        <input type="text" placeholder="location"
+                            className="max-sm:text-xs p-2 rounded outline-none w-full"
+                            ref={locationRef} />
+                    </div>
+                    <button onClick={onSearch} className="bg-blue-600 px-6 py-2 rounded text-white m-1">search</button>
+                </div>
+            </div>
+            <div className="border border-gray-300 shadow-md mx-2 mt-5 p-6 rounded-md flex">
+                <div className="flex justify-center gap-10 lg:gap-16 flex-wrap">
+                    <p className="font-medium">trusted by</p>
+                    <img className="h-6" src="a2.png" alt="" />
+                    <img className="h-6" src="a1.png" alt="" />
+                    <img className="h-6" src="a3.png" alt="" />
+                    <img className="h-6" src="s2.png" alt="" />
+                    <img className="h-6" src="s1.png" alt="" />
+                </div>
+            </div>
+        </div>
+    )
+}
+export default Hero
